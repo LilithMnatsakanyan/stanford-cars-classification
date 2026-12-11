@@ -2,7 +2,7 @@
 
 Course project for the Convolutional Neural Networks course at the National Polytechnic University of Armenia (2025): fine-grained classification of 196 car models (make, model and year) on the Stanford Cars dataset. It compares two ImageNet-pretrained networks, EfficientNet-B3 and ResNet-50, fine-tuned the same way.
 
-Team project with Ararat Davtyan, supervised by Tigran Khachatryan.
+Supervised by Tigran Khachatryan.
 
 ## Data
 
@@ -38,6 +38,20 @@ On the 8,041 test images:
 
 ResNet-50 is clearly better here on every metric. The learned temperatures were 0.919 for EfficientNet-B3 and 0.670 for ResNet-50.
 
+### Training curves
+
+The jump after epoch 15 is the start of phase 2, when the backbone is unfrozen.
+
+![ResNet-50 loss and accuracy over both phases](assets/resnet50_training_curves.png)
+
+![EfficientNet-B3 loss and accuracy over both phases](assets/efficientnet_b3_training_curves.png)
+
+### Calibration
+
+In the reliability diagram ResNet-50's accuracy sits above its confidence in every bin: the model is underconfident. That matches the learned temperature below 1, which sharpens its probabilities.
+
+![ResNet-50 reliability diagram, ECE 0.2386](assets/resnet50_reliability_diagram.png)
+
 ## Run it
 
 ```bash
@@ -63,3 +77,4 @@ The notebook saves the best checkpoints to `saved_models/` (not included).
 | Path | What it is |
 |---|---|
 | `stanford_cars_transfer_learning.ipynb` | Data loading, training both models, evaluation and calibration, with outputs |
+| `assets/` | Figures exported from the notebook's saved outputs |
